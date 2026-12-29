@@ -1,0 +1,6 @@
+title: "Sales Analytics Dashboard"
+description: "Power BI case study: sales performance and delivery reliability."
+author: "Bernard Joseph"
+# All paths are relative, so no baseurl or theme is needed.
+exclude:
+  - README.md

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Analytics Dashboard | Bernard Joseph</title>
+<meta name="description" content="Power BI case study by Bernard Joseph: £2.04M of sales across 625 orders, and why a 6.2-day average delivery hides a 64% on-time rate.">
+<meta name="author" content="Bernard Joseph">
+<meta property="og:title" content="Sales Analytics Dashboard: a Power BI case study">
+<meta property="og:description" content="The average delivery looked fine. 225 of 625 orders still missed the 7-day target.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="side">
+  <a class="name" href="#top">Sales Analytics <span>Bernard Joseph</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#brief">The brief</a><a href="#work">How it was built</a><a href="#findings">Findings</a><a href="#explore">Explore the data</a><a href="#dashboard">Dashboard</a><a href="#actions">Recommendations</a><a href="#demo">Demonstration</a><a href="#about">About</a>
+    <a class="get" href="assets/documents/Sales_Analytics_BI_Portfolio_Case_Study.pdf" download>Download PDF</a>
+  </nav>
+</header>
+
+<main id="main">
+<section id="top" class="hero">
+  <div>
+    <h1>The average delivery looked fine. 225 orders were still late.</h1>
+    <p class="lead">A Power BI dashboard covering £2.04M of sales from 625 orders over 13 months, built to explain why revenue moved, where risk sits and what to do next.</p>
+    <p class="stack">Power BI, DAX, Power Query, data modelling, SQL, Excel and stakeholder reporting</p>
+    <div class="buttons">
+      <a class="btn solid" href="#findings">See the findings</a>
+      <a class="btn" href="assets/documents/Sales_Analytics_BI_Portfolio_Case_Study.pdf" download>Download PDF</a>
+      <a class="btn" href="https://youtu.be/VsWR1EkGPHU" target="_blank" rel="noopener">Watch the demo</a>
+    </div>
+  </div>
+  <div class="orders">
+    <div class="switch" role="group" aria-label="How to view delivery">
+      <button aria-pressed="true" data-view="each">Order by order</button>
+      <button aria-pressed="false" data-view="avg">As an average</button>
+    </div>
+    <div class="dots" role="img" aria-label="625 squares, one per order: 400 delivered within 7 days, 225 took longer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i><i class=l></i></div>
+    <p class="each-text"><span class="key on"></span>400 within 7 days (64%) <span class="key late"></span>225 took longer (36%)</p>
+    <p class="avg-text" hidden>625 orders averaging 6.2 days. Inside the 7-day target, so nothing looks wrong.</p>
+  </div>
+  <figure class="preview"><button class="zoom" data-caption="Executive Summary"><img src="assets/images/executive-summary.jpeg" width="1135" height="896" alt="Executive Summary page with revenue, order and region KPIs, monthly trend and top products"></button></figure>
+</section>
+
+<section id="brief">
+  <h2>The brief</h2>
+  <p class="intro">A self-directed project that simulates a real sales analytics engagement: order-level data across 5 regions and 7 products.</p>
+  <div class="split">
+    <div>
+      <h3>Business problem</h3>
+      <p>Sales, regional and operations teams typically work from separate reports, on different schedules, with different definitions of "growth" and "on time".</p>
+      <ul>
+        <li>No single source of truth, so numbers are reconciled before any discussion starts.</li>
+        <li>Averages hide risk.</li>
+        <li>One large swing can be mistaken for growth.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Questions asked</h3>
+      <ul>
+        <li>Is the business healthy?</li>
+        <li>Where should we focus?</li>
+        <li>What is the delivery risk?</li>
+      </ul>
+      <h3>Objective</h3>
+      <p>One consistent, filterable, drill-through view of sales, product mix, regional trends and delivery reliability.</p>
+      <h3>Expected value</h3>
+      <p>Executives, regional managers and operations leads work from the same figures and can act on them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="band">
+  <h2>How it was built</h2>
+  <ol class="flow">
+    <li><h3>Extract and validate</h3><p>SQL for source extraction and validation. 13 months of order-level data, December 2023 to December 2024.</p></li>
+    <li><h3>Shape</h3><p>Power Query for data shaping and transformation.</p></li>
+    <li><h3>Model</h3><p>Star schema: a SalesData fact table joined to product and region dimensions.</p></li>
+    <li><h3>Write the measures</h3><p>A Calendar table drives month-on-month measures and rolling 3-month revenue (DATESINPERIOD). Also growth categories for each region and a three-tier ranking colour.</p></li>
+    <li><h3>Design four pages</h3><p>Each page answers one stakeholder question, with shared Year, Region and Product filters.</p></li>
+    <li><h3>Check and recommend</h3><p>Every insight traced back to rows in the order drill-through table, then turned into three recommendations.</p></li>
+  </ol>
+  <h3 class="tools-h">Tools</h3>
+  <dl class="tools">
+    <div><dt>Power BI Desktop</dt><dd>Report design, data model, drill-through</dd></div>
+    <div><dt>DAX</dt><dd>CALCULATE, RANKX, SWITCH(TRUE()), DATESINPERIOD</dd></div>
+    <div><dt>Power Query</dt><dd>Data shaping and transformation</dd></div>
+    <div><dt>SQL</dt><dd>Source extraction and validation</dd></div>
+    <div><dt>Excel</dt><dd>Part of the project toolset</dd></div>
+  </dl>
+</section>
+
+<section id="findings">
+  <h2>Findings</h2>
+  <article class="finding lead-finding"><p class="fig">64%</p><div><h3>On-time delivery is the real risk</h3><p>400 of 625 orders arrived within 7 days, although the average of 6.2 days looks comfortably inside target.</p><p><strong>Why it matters:</strong> late orders can quietly erode repeat business. Report the on-time rate ahead of the average.</p></div></article>
+  <article class="finding"><p class="fig">93%</p><div><h3>West is unstable, not growing</h3><p>West revenue fell from £69,904 in April 2024 to £4,581 in June 2024. Its month-to-month variation is 58% of its average, against 21% for North and East.</p><p><strong>Why it matters:</strong> find the cause before reading it as a trend in either direction.</p></div></article>
+  <article class="finding"><p class="fig">44%</p><div><h3>Growth is stop-start, not steady</h3><p>44% of revenue came in region-months up more than 20% on the month before, but 35% came in region-months that fell. Many gains are rebounds, such as West's +576% in July after −87% in June.</p><p><strong>Why it matters:</strong> a large rise can be recovery, so judge it beside the month before.</p></div></article>
+  <article class="finding"><p class="fig">£14K</p><div><h3>Phone in Central is the weakest spot</h3><p>Phone is last overall (£192K, 75 orders) and lowest of all in Central.</p><p><strong>Why it matters:</strong> a product-by-region problem is easier to act on than "Phone is weak".</p></div></article>
+  <article class="finding"><p class="fig">25%</p><div><h3>Furniture matters more than the ranking suggests</h3><p>Chair and Desk each rank mid-table or lower, but together make a quarter of revenue.</p><p><strong>Why it matters:</strong> category totals belong beside product rankings.</p></div></article>
+  <article class="finding"><p class="fig">£140K</p><div><h3>August and September were the low point of 2024</h3><p>They were the two lowest months of the year (£141,088 and £140,474). October then peaked at £192,662.</p><p><strong>Why it matters:</strong> a year-to-date total would hide the dip.</p></div></article>
+</section>
+
+<section id="explore" class="band">
+  <h2>Explore the Data: Interactive Visualisation Preview</h2>
+  <p class="intro">Figures as shown on the dashboard. Choose a view.</p>
+  <div class="switch" role="group" aria-label="Choose a chart">
+    <button aria-pressed="true" data-panel="p-matrix">Product by region</button>
+    <button aria-pressed="false" data-panel="p-growth">Growth by region</button>
+    <button aria-pressed="false" data-panel="p-roll">Rolling average</button>
+    <button aria-pressed="false" data-panel="p-product">Products</button>
+    <button aria-pressed="false" data-panel="p-region">Regions</button>
+    <button aria-pressed="false" data-panel="p-delivery">Delivery</button>
+  </div>
+  <div id="p-matrix" class="panel"><h3>Revenue by product and region</h3><p>Lighter means more revenue. The outlined cell is Phone in Central. Point at or tap a cell to compare it with the average cell. Cells are rounded, so rows may differ from their total by £1K.</p><div class="scroll"><table class="matrix"><thead><tr><th scope="col">Product</th><th scope="col">North</th><th scope="col">South</th><th scope="col">West</th><th scope="col">East</th><th scope="col">Central</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Printer</th><td style="--c:rgb(120,98,147);--i:#f4eefb">£51K</td><td style="--c:rgb(138,116,168);--i:#1d1028">£62K</td><td style="--c:rgb(181,158,217);--i:#1d1028">£88K</td><td style="--c:rgb(174,152,210);--i:#1d1028">£84K</td><td style="--c:rgb(184,162,221);--i:#1d1028">£90K</td><td class="sum">£374K</td></tr><tr><th scope="row">Tablet</th><td style="--c:rgb(179,157,215);--i:#1d1028">£87K</td><td style="--c:rgb(118,96,145);--i:#f4eefb">£50K</td><td style="--c:rgb(168,145,202);--i:#1d1028">£80K</td><td style="--c:rgb(126,104,155);--i:#f4eefb">£55K</td><td style="--c:rgb(146,124,177);--i:#1d1028">£67K</td><td class="sum">£339K</td></tr><tr><th scope="row">Monitor</th><td style="--c:rgb(201,178,240);--i:#1d1028">£100K</td><td style="--c:rgb(113,91,140);--i:#f4eefb">£47K</td><td style="--c:rgb(125,103,153);--i:#f4eefb">£54K</td><td style="--c:rgb(144,122,176);--i:#1d1028">£66K</td><td style="--c:rgb(143,121,174);--i:#1d1028">£65K</td><td class="sum">£332K</td></tr><tr><th scope="row">Laptop</th><td style="--c:rgb(115,93,141);--i:#f4eefb">£48K</td><td style="--c:rgb(193,170,231);--i:#1d1028">£95K</td><td style="--c:rgb(108,86,134);--i:#f4eefb">£44K</td><td style="--c:rgb(141,119,172);--i:#1d1028">£64K</td><td style="--c:rgb(105,83,130);--i:#f4eefb">£42K</td><td class="sum">£293K</td></tr><tr><th scope="row">Chair</th><td style="--c:rgb(146,124,177);--i:#1d1028">£67K</td><td style="--c:rgb(184,162,221);--i:#1d1028">£90K</td><td style="--c:rgb(93,71,117);--i:#f4eefb">£35K</td><td style="--c:rgb(116,94,143);--i:#f4eefb">£49K</td><td style="--c:rgb(115,93,141);--i:#f4eefb">£48K</td><td class="sum">£290K</td></tr><tr><th scope="row">Desk</th><td style="--c:rgb(143,121,174);--i:#1d1028">£65K</td><td style="--c:rgb(83,62,105);--i:#f4eefb">£29K</td><td style="--c:rgb(115,93,141);--i:#f4eefb">£48K</td><td style="--c:rgb(100,78,124);--i:#f4eefb">£39K</td><td style="--c:rgb(103,81,128);--i:#f4eefb">£41K</td><td class="sum">£223K</td></tr><tr><th scope="row">Phone</th><td style="--c:rgb(88,67,111);--i:#f4eefb">£32K</td><td style="--c:rgb(131,109,160);--i:#1d1028">£58K</td><td style="--c:rgb(95,73,119);--i:#f4eefb">£36K</td><td style="--c:rgb(121,99,149);--i:#f4eefb">£52K</td><td class="low" style="--c:rgb(58,37,77);--i:#f4eefb">£14K</td><td class="sum">£192K</td></tr></tbody></table></div><p id="readout" aria-live="polite">Average cell: about £58K.</p></div>
+  <div id="p-growth" class="panel" hidden><h3>Month-on-month revenue growth by region, 2024</h3><p>Green is growth above 20%, lilac is 0 to 20% and orange is a fall. Of 60 region-months, 38% were high growth, 15% moderate and 47% declines.</p><div class="scroll"><table class="matrix growth"><thead><tr><th scope="col">Region</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead><tbody><tr><th scope="row">Central</th><td class="up">104%</td><td class="down">-13%</td><td class="down">-68%</td><td class="up">139%</td><td class="down">-13%</td><td class="up">74%</td><td class="down">-62%</td><td class="flat">6%</td><td class="down">-75%</td><td class="up">475%</td><td class="down">-6%</td><td class="down">-8%</td></tr><tr><th scope="row">East</th><td class="up">96%</td><td class="down">-23%</td><td class="up">27%</td><td class="down">-32%</td><td class="down">-6%</td><td class="up">53%</td><td class="down">-4%</td><td class="up">21%</td><td class="down">-41%</td><td class="flat">0%</td><td class="flat">18%</td><td class="flat">14%</td></tr><tr><th scope="row">North</th><td class="down">-34%</td><td class="up">37%</td><td class="up">43%</td><td class="down">-57%</td><td class="up">61%</td><td class="up">21%</td><td class="flat">4%</td><td class="down">-33%</td><td class="flat">9%</td><td class="flat">19%</td><td class="down">-13%</td><td class="down">-10%</td></tr><tr><th scope="row">South</th><td class="up">44%</td><td class="down">-74%</td><td class="up">149%</td><td class="up">28%</td><td class="down">-26%</td><td class="up">111%</td><td class="down">-48%</td><td class="up">36%</td><td class="flat">18%</td><td class="up">42%</td><td class="down">-4%</td><td class="down">-5%</td></tr><tr><th scope="row">West</th><td class="up">80%</td><td class="down">-28%</td><td class="down">-9%</td><td class="up">168%</td><td class="down">-51%</td><td class="down">-87%</td><td class="up">576%</td><td class="down">-45%</td><td class="up">141%</td><td class="flat">16%</td><td class="down">-87%</td><td class="up">158%</td></tr></tbody></table></div></div>
+  <div id="p-roll" class="panel" hidden><h3>Rolling 3-month average revenue</h3><p>Average monthly revenue over the trailing 3 months. Smoothing shows a fairly level business behind the monthly swings. The first two points cover one and two months.</p><table class="bars"><thead class="sr"><tr><th>Month</th><th>Average</th></tr></thead><tbody><tr tabindex="0"><th scope="row">Dec 2023</th><td><span class="bar" style="width:60.3%"></span><b>£129K</b></td></tr><tr tabindex="0"><th scope="row">Jan 2024</th><td><span class="bar" style="width:74.3%"></span><b>£159K</b></td></tr><tr tabindex="0"><th scope="row">Feb 2024</th><td><span class="bar" style="width:72.4%"></span><b>£155K</b></td></tr><tr tabindex="0"><th scope="row">Mar 2024</th><td><span class="bar" style="width:75.7%"></span><b>£162K</b></td></tr><tr tabindex="0"><th scope="row">Apr 2024</th><td><span class="bar" style="width:74.3%"></span><b>£159K</b></td></tr><tr tabindex="0"><th scope="row">May 2024</th><td><span class="bar" style="width:73.8%"></span><b>£158K</b></td></tr><tr tabindex="0"><th scope="row">Jun 2024</th><td><span class="bar" style="width:78.0%"></span><b>£167K</b></td></tr><tr tabindex="0"><th scope="row">Jul 2024</th><td><span class="bar" style="width:73.8%"></span><b>£158K</b></td></tr><tr tabindex="0"><th scope="row">Aug 2024</th><td><span class="bar" style="width:73.3%"></span><b>£157K</b></td></tr><tr tabindex="0"><th scope="row">Sep 2024</th><td><span class="bar" style="width:67.7%"></span><b>£145K</b></td></tr><tr tabindex="0"><th scope="row">Oct 2024</th><td><span class="bar" style="width:73.8%"></span><b>£158K</b></td></tr><tr tabindex="0"><th scope="row">Nov 2024</th><td><span class="bar" style="width:74.7%"></span><b>£160K</b></td></tr><tr tabindex="0"><th scope="row">Dec 2024</th><td><span class="bar" style="width:76.6%"></span><b>£164K</b></td></tr></tbody></table></div>
+  <div id="p-product" class="panel" hidden><h3>Revenue by product</h3><p>Printer leads. Phone is last at £192K from 75 orders. Chair and Desk (Furniture) together make 25% of revenue.</p><table class="bars"><thead class="sr"><tr><th>Product</th><th>Revenue</th></tr></thead><tbody><tr tabindex="0"><th scope="row">Printer</th><td><span class="bar" style="width:78.0%"></span><b>£374K</b></td></tr><tr tabindex="0"><th scope="row">Tablet</th><td><span class="bar" style="width:70.7%"></span><b>£339K</b></td></tr><tr tabindex="0"><th scope="row">Monitor</th><td><span class="bar" style="width:69.2%"></span><b>£332K</b></td></tr><tr tabindex="0"><th scope="row">Laptop</th><td><span class="bar" style="width:61.1%"></span><b>£293K</b></td></tr><tr tabindex="0"><th scope="row">Chair</th><td><span class="bar" style="width:60.5%"></span><b>£290K</b></td></tr><tr tabindex="0"><th scope="row">Desk</th><td><span class="bar" style="width:46.5%"></span><b>£223K</b></td></tr><tr class="hl" tabindex="0"><th scope="row">Phone</th><td><span class="bar" style="width:40.0%"></span><b>£192K</b></td></tr></tbody></table></div>
+  <div id="p-region" class="panel" hidden><h3>Revenue by region</h3><p>North leads (£449,767). Central is smallest. Totals are added up from the rounded matrix values.</p><table class="bars"><thead class="sr"><tr><th>Region</th><th>Revenue</th></tr></thead><tbody><tr tabindex="0"><th scope="row">North</th><td><span class="bar" style="width:78.0%"></span><b>£450K</b></td></tr><tr tabindex="0"><th scope="row">South</th><td><span class="bar" style="width:74.7%"></span><b>£431K</b></td></tr><tr tabindex="0"><th scope="row">East</th><td><span class="bar" style="width:70.9%"></span><b>£409K</b></td></tr><tr tabindex="0"><th scope="row">West</th><td><span class="bar" style="width:66.7%"></span><b>£385K</b></td></tr><tr class="hl" tabindex="0"><th scope="row">Central</th><td><span class="bar" style="width:63.6%"></span><b>£367K</b></td></tr></tbody></table></div>
+  <div id="p-delivery" class="panel" hidden><h3>Orders by delivery speed</h3><p>192 orders were fast, 208 normal and 225 slow. Only the slow band misses the 7-day target.</p><table class="bars"><thead class="sr"><tr><th>Band</th><th>Orders</th></tr></thead><tbody><tr tabindex="0"><th scope="row">Fast, 2 to 4 days</th><td><span class="bar" style="width:66.6%"></span><b>192 orders</b></td></tr><tr tabindex="0"><th scope="row">Normal, 5 to 7 days</th><td><span class="bar" style="width:72.1%"></span><b>208 orders</b></td></tr><tr class="hl" tabindex="0"><th scope="row">Slow, 8 to 10 days</th><td><span class="bar" style="width:78.0%"></span><b>225 orders</b></td></tr></tbody></table><h3>Average delivery days by region</h3><p>All five regions sit between 6.0 and 6.4 days, so the averages alone do not show which orders were late.</p><table class="bars"><thead class="sr"><tr><th>Region</th><th>Average days</th></tr></thead><tbody><tr class="hl" tabindex="0"><th scope="row">North</th><td><span class="bar" style="width:71.3%"></span><b>6.4 days</b></td></tr><tr tabindex="0"><th scope="row">Central</th><td><span class="bar" style="width:70.2%"></span><b>6.3 days</b></td></tr><tr tabindex="0"><th scope="row">East</th><td><span class="bar" style="width:69.1%"></span><b>6.2 days</b></td></tr><tr tabindex="0"><th scope="row">West</th><td><span class="bar" style="width:69.1%"></span><b>6.2 days</b></td></tr><tr tabindex="0"><th scope="row">South</th><td><span class="bar" style="width:66.9%"></span><b>6.0 days</b></td></tr></tbody></table></div>
+</section>
+
+<section id="dashboard">
+  <h2>The dashboard</h2>
+  <p class="intro">Four linked pages. Select one to enlarge it.</p>
+  <div class="gallery">
+    <figure><button class="zoom" data-caption="Executive Summary. A 30-second health check: revenue, orders, trend and top products."><img src="assets/images/executive-summary.jpeg" width="873" height="682" loading="lazy" alt="Executive Summary page of the Sales Analytics Power BI dashboard"></button><figcaption><strong>Executive Summary</strong> A 30-second health check: revenue, orders, trend and top products.</figcaption></figure>
+    <figure><button class="zoom" data-caption="Sales Performance. Region-by-month growth heatmap, monthly revenue and the product-by-region matrix."><img src="assets/images/sales-performance.jpeg" width="1152" height="864" loading="lazy" alt="Sales Performance page of the Sales Analytics Power BI dashboard"></button><figcaption><strong>Sales Performance</strong> Region-by-month growth heatmap, monthly revenue and the product-by-region matrix.</figcaption></figure>
+    <figure><button class="zoom" data-caption="Product and Region. Product ranking and positioning, quarterly revenue and growth mix by region."><img src="assets/images/product-region.jpeg" width="1152" height="864" loading="lazy" alt="Product and Region page of the Sales Analytics Power BI dashboard"></button><figcaption><strong>Product and Region</strong> Product ranking and positioning, quarterly revenue and growth mix by region.</figcaption></figure>
+    <figure><button class="zoom" data-caption="Operations and Trends. Delivery speed bands, growth categories, rolling average and order-level detail."><img src="assets/images/operations-trends.jpeg" width="793" height="690" loading="lazy" alt="Operations and Trends page of the Sales Analytics Power BI dashboard"></button><figcaption><strong>Operations and Trends</strong> Delivery speed bands, growth categories, rolling average and order-level detail.</figcaption></figure>
+  </div>
+</section>
+
+<section id="actions" class="band">
+  <h2>Recommendations</h2>
+  <p class="intro">Proposed actions. The case study does not report them as carried out, so the benefits are potential ones.</p>
+  <ol class="recs">
+    <li><h3>Investigate Phone in Central first</h3><p>At £14K it is the weakest product and region combination.</p><p class="gain">Could give a clearer target than "Phone is weak" overall.</p></li>
+    <li><h3>Treat West's volatility as an operations question first</h3><p>Root-cause the April to June drop before reading it as a trend.</p><p class="gain">Could avoid acting on a false signal.</p></li>
+    <li><h3>Report the on-time rate ahead of average delivery time</h3><p>36% of orders are late.</p><p class="gain">Could protect repeat business.</p></li>
+  </ol>
+</section>
+
+<section id="demo">
+  <h2>Demonstration</h2>
+  <p class="intro">A video walkthrough of the dashboard.</p>
+  <div class="video" data-youtube-id="VsWR1EkGPHU">
+    <a href="https://youtu.be/VsWR1EkGPHU" target="_blank" rel="noopener"><img src="assets/images/executive-summary.jpeg" width="1672" height="941" loading="lazy" alt=""><span class="btn solid">Watch the walkthrough</span></a>
+  </div>
+  <p><a href="https://youtu.be/VsWR1EkGPHU" target="_blank" rel="noopener">Open on YouTube</a></p>
+</section>
+
+<section id="documentation" class="band doc">
+  <div><h2>Project documentation</h2><p>Two-page PDF case study: the problem, page structure, key findings, recommendations and technical highlights.</p></div>
+  <a class="btn solid" href="assets/documents/Sales_Analytics_BI_Portfolio_Case_Study.pdf" download>Download PDF</a>
+</section>
+
+<section id="about">
+  <h2>Bernard Joseph</h2>
+  <p class="role">Data Analyst | BI Analyst</p>
+  <p>Focused on data analytics, business intelligence, SQL, Power BI, Excel, data quality, KPI reporting and business decision support.</p>
+  <h3>Want to talk about this project?</h3>
+  <div class="buttons">
+    <a class="btn solid" href="https://www.linkedin.com/in/bernard-joseph-oyakhilome" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn" href="#explore">Explore the data</a>
+    <a class="btn" href="https://youtu.be/VsWR1EkGPHU" target="_blank" rel="noopener">Watch the demo</a>
+    <a class="btn" href="assets/documents/Sales_Analytics_BI_Portfolio_Case_Study.pdf" download>Download PDF</a>
+  </div>
+</section>
+<footer><p>Sales Analytics Dashboard. © <span id="year">2026</span> Bernard Joseph. <a href="https://www.linkedin.com/in/bernard-joseph-oyakhilome" target="_blank" rel="noopener">LinkedIn</a></p></footer>
+</main>
+<dialog id="lightbox" aria-label="Enlarged dashboard page"><button class="close">Close</button><div class="scroll"><img src="assets/images/executive-summary.jpeg" alt=""></div><p></p></dialog>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
